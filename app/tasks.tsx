@@ -57,7 +57,14 @@ return (
           <View style = {styles.card}>
               <Text style = {styles.taskTitle}> {item.title} </Text>
               <Text style = {styles.taskDescription}> {item.description} </Text>
-              <Text style = {styles.taskStatus}> {item.status} </Text>
+              <View style = {[
+                styles.statusBadge,
+                item.status === 'Pending' && styles.statusPending,
+                item.status === 'Ongoing' && styles.statusOngoing,
+                item.status === 'Finished' && styles.statusFinished,
+              ]}>
+                <Text style = {styles.statusBadgeText}> {item.status} </Text>
+              </View>
 
           <View style = {styles.actions}>
               <Pressable
@@ -86,69 +93,123 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
+    paddingTop: 60,
+    backgroundColor: "#0F0E17",
   },
   title: {
     fontSize: 30,
-    fontWeight: "600",
+    fontWeight: "700",
     marginBottom: 16,
+    color: "#FFFFFE",
+    letterSpacing: -0.5,
   },
   addButton: {
-    backgroundColor: "#2D6A4F",
+    backgroundColor: "#6C63FF",
     padding: 12,
-    borderRadius: 8,
-    marginBottom: 16,
+    borderRadius: 12,
+    marginBottom: 20,
     alignSelf: "flex-start",
+    paddingHorizontal: 20,
+    shadowColor: "#6C63FF",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.4,
+    shadowRadius: 10,
+    elevation: 6,
   },
   addButtonText: {
     color: "#fff",
-    fontWeight: "500",
+    fontWeight: "700",
+    fontSize: 14,
+    letterSpacing: 0.3,
   },
   taskTitle: {
     fontSize: 18,
-    fontWeight: "600",
-    marginBottom: 4,
+    fontWeight: "700",
+    marginBottom: 6,
+    color: "#FFFFFE",
   },
   card: {
-    backgroundColor: "#fff",
-    padding: 16,
-    borderRadius: 10,
-    marginBottom: 6,
+    backgroundColor: "#1A1928",
+    padding: 18,
+    borderRadius: 16,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: "#2E2C45",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
   },
   taskDescription: {
     fontSize: 14,
-    color: "#555",
-    marginBottom: 16,
+    color: "#A8A4C8",
+    marginBottom: 10,
+    lineHeight: 20,
   },
-  taskStatus: {
+  statusBadge: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 20,
+    marginBottom: 14,
+    alignSelf: "flex-start",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  statusPending: {
+    backgroundColor: "#FFA500",
+  },
+  statusOngoing: {
+    backgroundColor: "#3498DB",
+  },
+  statusFinished: {
+    backgroundColor: "#27AE60",
+  },
+  statusBadgeText: {
     fontSize: 12,
-    fontWeight: "600",
-    marginBottom: 12,
+    fontWeight: "700",
+    color: "#FFFFFF",
+    letterSpacing: 0.8,
+    textTransform: "uppercase",
   },
   actions: {
     flexDirection: "row",
-    gap: 12,
+    gap: 10,
   },
   emptyText: {
     fontSize: 16,
-    color: "#555",
-    marginTop: 20,
+    color: "#6B6880",
+    marginTop: 40,
+    textAlign: "center",
   },
   detailButton: {
-    backgroundColor: "#1A1A1A",
-    padding: 20,
-    borderRadius: 8,
+    backgroundColor: "#6C63FF",
+    padding: 12,
+    paddingHorizontal: 16,
+    borderRadius: 10,
+    flex: 1,
+    alignItems: "center",
   },
   detailButtonText: {
     color: "#fff",
     fontWeight: "600",
+    fontSize: 13,
   },
   deleteButton: {
-    backgroundColor: "#D00000",
-    padding: 20,
-    borderRadius: 8,
+    backgroundColor: "#2A1A1A",
+    padding: 12,
+    paddingHorizontal: 16,
+    borderRadius: 10,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#5C1E1E",
   },
   deleteButtonText: {
-    color: "#fff",
+    color: "#FF6B6B",
     fontWeight: "600",
+    fontSize: 13,
   },
-})
+});

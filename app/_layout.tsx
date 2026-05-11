@@ -58,20 +58,17 @@ const styles = StyleSheet.create({
     height: 70,
     paddingBottom: 10,
     paddingTop: 8,
-    backgroundColor: "#F9F9F9",
-    borderTopWidth: 1,
-    borderTopColor: "#E5E5EA",
-
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: -2
-  },
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
-    elevation: 8,
+    backgroundColor: "#0F0E17",
+    borderTopWidth: 0,
+    shadowColor: "#6C63FF",
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.18,
+    shadowRadius: 12,
+    elevation: 20,
   },
   tabBarLabel: {
-    fontSize: 12,
-    fontWeight: "500",
+    fontSize: 11,
+    fontWeight: "600",
+    letterSpacing: 0.4,
   },
-
 });

@@ -29,26 +29,37 @@ useEffect(() => {
 }
 
 const styles = StyleSheet.create({
-
-  container:{
+  container: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     padding: 24,
+    backgroundColor: "#0F0E17",
   },
   title: {
     fontSize: 35,
     fontWeight: "700",
-    marginBottom: 12,
+    marginBottom: 32,
     textAlign: "center",
+    color: "#FFFFFE",
+    letterSpacing: -0.5,
+    lineHeight: 42,
   },
   button: {
-    backgroundColor: "#2D6A4F",
-    paddingHorizontal: 18,
-    paddingVertical: 12,
-    borderRadius: 8,
+    backgroundColor: "#6C63FF",
+    paddingHorizontal: 36,
+    paddingVertical: 16,
+    borderRadius: 16,
+    shadowColor: "#6C63FF",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.45,
+    shadowRadius: 14,
+    elevation: 10,
   },
   buttonText: {
     color: "#fff",
+    fontSize: 16,
+    fontWeight: "700",
+    letterSpacing: 0.5,
   },
 });

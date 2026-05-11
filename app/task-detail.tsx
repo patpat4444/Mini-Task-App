@@ -23,17 +23,29 @@ export default function taskDetail() {
 }
 
 const styles = StyleSheet.create({
-    container:{
-        flex: 1,
-        padding: 20,
-    },
-    title: {
-        fontSize: 26,
-        fontWeight: "600",
-        marginBottom: 16,
-    },
-    label: {
-        fontSize: 16,
-        marginBottom: 10,
-    },
-})
+  container: {
+    flex: 1,
+    padding: 24,
+    paddingTop: 64,
+    backgroundColor: "#0F0E17",
+  },
+  title: {
+    fontSize: 30,
+    fontWeight: "700",
+    marginBottom: 28,
+    color: "#FFFFFE",
+    letterSpacing: -0.5,
+  },
+  label: {
+    fontSize: 15,
+    marginBottom: 16,
+    color: "#A8A4C8",
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    backgroundColor: "#1A1928",
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#2E2C45",
+    lineHeight: 20,
+  },
+});

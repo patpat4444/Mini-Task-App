@@ -10,6 +10,21 @@ export default function AddTaskScreen() {
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState("");
 
+  // Function to get status-specific styling
+  const getStatusButtonStyle = (option: string) => {
+    if (status !== option) return {};
+    switch (option) {
+      case "Pending":
+        return styles.statusPendingActive;
+      case "Ongoing":
+        return styles.statusOngoingActive;
+      case "Finished":
+        return styles.statusFinishedActive;
+      default:
+        return {};
+    }
+  };
+
 
   const handleSave = async () => {
     try {
@@ -53,11 +68,12 @@ export default function AddTaskScreen() {
         key = {option}
         style = {[styles.statusButton,
         status === option && styles.statusButtonActive,
+        getStatusButtonStyle(option)
         ]}
         onPress={() => setStatus(option)}
         >
           <Text
-          style = {[styles.statusButton,
+          style = {[styles.statusButtonText,
           status === option && styles.statusButtonTextActive,
           ]}
           >{option}</Text>
@@ -77,62 +93,87 @@ export default function AddTaskScreen() {
 const styles = StyleSheet.create({
   containe: {
     flex: 1,
-    padding: 20,
+    padding: 24,
+    paddingTop: 64,
+    backgroundColor: "#0F0E17",
   },
   title: {
-    fontSize: 26,
-    fontWeight: "600",
-    marginBottom: 16,
+    fontSize: 32,
+    fontWeight: "700",
+    marginBottom: 28,
+    color: "#FFFFFE",
+    letterSpacing: -0.5,
   },
   input: {
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 8,
-    padding: 12,
+    borderWidth: 1.5,
+    borderColor: "#2E2C45",
+    borderRadius: 12,
+    padding: 14,
     marginBottom: 16,
+    color: "#000000",
+    backgroundColor: "#6d6dcb",
+    fontSize: 15,
   },
   textArea: {
     height: 100,
     textAlignVertical: "top",
   },
   button: {
-    backgroundColor: "#007AFF",
-    padding: 14,
-    borderRadius: 16,
+    backgroundColor: "#5638cf",
+    padding: 16,
+    borderRadius: 14,
+    shadowColor: "#6C63FF",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.45,
+    shadowRadius: 14,
+    elevation: 10,
   },
   buttontext: {
-    color: "#fff",
-    fontWeight: "500",
+    color: "#f7eaea",
+    fontWeight: "700",
     textAlign: "center",
+    fontSize: 16,
+    letterSpacing: 0.4,
   },
   label: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: "600",
-    marginBottom: 16,
+    marginBottom: 14,
+    color: "#A8A4C8",
+    letterSpacing: 0.3,
   },
   statusButton: {
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 8,
+    borderWidth: 1.5,
+    borderColor: "#2E2C45",
+    borderRadius: 20,
     paddingVertical: 10,
     paddingHorizontal: 22,
-    backgroundColor: "#f0f0f0",
+    backgroundColor: "#1A1928",
   },
   statusButtonActive: {
-    backgroundColor: "#007AFF",
-    borderColor: "#007AFF",
-  }, 
+    borderColor: "#6C63FF",
+  },
+  statusPendingActive: {
+    backgroundColor: "#FFA500",
+  },
+  statusOngoingActive: {
+    backgroundColor: "#3498DB",
+  },
+  statusFinishedActive: {
+    backgroundColor: "#27AE60",
+  },
   statusContainer: {
     flexDirection: "row",
-    gap: 36,
-    marginBottom: 20,
+    gap: 10,
+    marginBottom: 28,
     flexWrap: "wrap",
   },
   statusButtonText: {
-    color: "#fff",
-    fontWeight: "600",
+    color: "#A8A4C8",
+    fontWeight: "500",
   },
   statusButtonTextActive: {
     color: "#fff",
+    fontWeight: "700",
   },
-})
+});
